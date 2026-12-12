@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -18,9 +18,9 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create . --platforms=android
+      - run: flutter create --platforms=android --overwrite .
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --no-pub
       - uses: actions/upload-artifact@v4
         with:
           name: DZ-Express-Android-APK
@@ -34,13 +34,13 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create . --platforms=ios
+      - run: flutter create --platforms=ios --overwrite .
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
       - run: |
           mkdir -p Payload
-          cp -r build/ios/iphoneos/Runner.app Payload/
-          zip -r DZ-Express-iOS.ipa Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -r -y DZ-Express-iOS.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: DZ-Express-iOS-IPA
