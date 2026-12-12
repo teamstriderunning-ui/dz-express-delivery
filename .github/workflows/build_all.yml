@@ -18,7 +18,10 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create --platforms=android --project-name dz_express_delivery --overwrite .
+      - run: |
+          cp lib/main.dart /tmp/main.dart
+          flutter create --platforms=android --project-name dz_express_delivery --overwrite .
+          cp /tmp/main.dart lib/main.dart
       - run: flutter pub get
       - run: flutter build apk --release --no-pub
       - uses: actions/upload-artifact@v4
@@ -34,7 +37,10 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create --platforms=ios --project-name dz_express_delivery --overwrite .
+      - run: |
+          cp lib/main.dart /tmp/main.dart
+          flutter create --platforms=ios --project-name dz_express_delivery --overwrite .
+          cp /tmp/main.dart lib/main.dart
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
       - run: |
